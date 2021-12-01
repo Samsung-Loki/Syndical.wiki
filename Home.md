@@ -27,11 +27,11 @@ Method: `AES CBC PKCS7 ENCRYPT` \
 Input: Nonce \
 Key: Nonce converted to key
 ### Logic check
-GetLogicCheck(string input1, string input2) \
-For each character in `input2`:
+We have two inputs. \
+For each character in Input 2:
 * Convert char to UTF-32 position
 * Do logical and with 0xF on it
-* Use it as an offset into `input1` and add it to output
+* Use it as an offset into Input 1 and add it to output
 
 ## Endpoints
 ### http://cloud-neofussvr.sslcs.cdngc.net/
