@@ -1,4 +1,4 @@
-## Samsung FUS protocol
+# Samsung FUS protocol
 This wiki has all publicly known information about Samsung's FUS.
 
 ## Authentication
