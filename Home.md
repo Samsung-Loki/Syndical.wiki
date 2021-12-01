@@ -28,6 +28,7 @@ Response body:
 </FUSMsg>
 ```
 #### NF_DownloadBinaryInform.do
+`CLIENT_PRODUCT` can be absolutely anything. \
 Request body:
 ```xml
 <FUSMsg>
@@ -40,7 +41,7 @@ Request body:
                 <Data>2</Data>
             </ACCESS_MODE>
             <CLIENT_PRODUCT>
-                <Data>Amogus (SUPER SUS)!!1!</Data>
+                <Data>Smart Switch</Data>
             </CLIENT_PRODUCT>
             <BINARY_NATURE>
                 <Data>1</Data>
