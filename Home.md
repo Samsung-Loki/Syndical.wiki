@@ -16,7 +16,7 @@ Method: `AES CBC PKCS7 DECRYPT` \
 Input: Base64 decoded nonce \
 Key: Key1
 ### Convert nonce to key
-For each first 16 characters:
+For each first 16 characters in decrypted nonce:
 * Convert char to UTF-32 position
 * Get the remainder of division by 16
 * Use it as an offset to Key1 and add it to key
