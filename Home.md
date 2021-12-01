@@ -4,7 +4,7 @@ This wiki has all publicly known information about Samsung's FUS.
 ## Authentication
 Headers:
 ```
-Authorization: FUS nonce="<encrypted_nonce>", signature="{nonce_to_token}", nc="", type="", realm="", newauth="1"
+Authorization: FUS nonce="<encrypted_nonce>", signature="<nonce_to_token>", nc="", type="", realm="", newauth="1"
 User-Agent: Kies2.0_FUS
 Cache-Control: no-cache
 ```
