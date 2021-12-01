@@ -26,6 +26,12 @@ Add Key2 to the end of key.
 Method: `AES CBC PKCS7 ENCRYPT` \
 Input: Nonce \
 Key: Nonce converted to key
+### Logic check
+GetLogicCheck(string input1, string input2) \
+For each character in `input2`:
+* Convert char to UTF-32 position
+* Do logical and with 0xF on it
+* Use it as an offset into `input1` and add it to output
 
 ## Endpoints
 ### http://cloud-neofussvr.sslcs.cdngc.net/
@@ -55,6 +61,11 @@ Response body:
 ```
 #### NF_DownloadBinaryInform.do
 `CLIENT_PRODUCT` can be absolutely anything. \
+LOGIC_CHECK inputs:
+```
+Input 1: Firmware version
+Input 2: Decrypted nonce
+```
 Request body:
 ```xml
 <FUSMsg>
@@ -220,7 +231,7 @@ Response body:
 			</DEVICE_PFS_FILE>
 			<DEVICE_PFS_SIZE>
 				<Data></Data>
-			</DEVICE_PFS_SIZE>			
+ 			</DEVICE_PFS_SIZE>			
 			<DEVICE_BSY_FILE>
 				<Data></Data>
 			</DEVICE_BSY_FILE>
@@ -251,7 +262,7 @@ Response body:
 			<DEVICE_CODE1_ADDRESS>
 				<Data></Data>
 			</DEVICE_CODE1_ADDRESS>
-			<DEVICE_CODE2_ADDRESS>
+ 			<DEVICE_CODE2_ADDRESS>
 				<Data></Data>
 			</DEVICE_CODE2_ADDRESS>
 			<DEVICE_FONT_ADDRESS>
@@ -434,7 +445,7 @@ Response body:
 			<ADD_NOTICE_URL_LAST>
 				<Data></Data>
 			</ADD_NOTICE_URL_LAST>
-			<OBEX_SUPPORT>
+ 			<OBEX_SUPPORT>
 				<Data>0</Data>
 			</OBEX_SUPPORT>
 			<ABSOLUTE_SUPPORT>
@@ -450,7 +461,7 @@ Response body:
 				<Data>1</Data>
 			</LOGIC_OPTION_HOME>
 			<LOGIC_VALUE_HOME>
-				<Data>ehbkrulq43h44mqw</Data>
+                                <Data>ehbkrulq43h44mqw</Data>
 			</LOGIC_VALUE_HOME>
 			<LOGIC_OPTION_FACTORY>
 				<Data>1</Data>
@@ -483,7 +494,7 @@ Response body:
 			<DEVICE_USER_DATA_FILE>
 				<Data></Data>
 			</DEVICE_USER_DATA_FILE>
-			<DVIF_SALES_VER>
+ 			<DVIF_SALES_VER>
 				<Data>1</Data>
 			</DVIF_SALES_VER>
 			<SIZE_CHECK_PATH>
@@ -497,6 +508,11 @@ Response body:
 </FUSMsg>
 ```
 #### NF_DownloadBinaryInitForMass.do
+LOGIC_CHECK inputs:
+```
+Input 1: First 16 characters of filename without extension
+Input 2: Decrypted nonce
+```
 Request body:
 ```xml
 <FUSMsg>
