@@ -34,6 +34,7 @@ For each character in Input 2:
 * Use it as an offset into Input 1 and add it to output
 
 ## Decryption of firmware
+Method: `AES ECB PKCS7 DECRYPT`
 ### Version 2
 The key is just MD5 hash of `region_code:model:firmware_version`
 ### Version 4
