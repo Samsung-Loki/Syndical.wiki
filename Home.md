@@ -13,7 +13,7 @@ Key1: `hqzdurufm2c8mf6bsjezu1qgveouv7c7` \
 Key2: `w13r4cvf4hctaujv`
 ### Decrypt nonce
 Method: `AES CBC PKCS7 DECRYPT` \
-Input: Base64 decode nonce
+Input: Base64 decoded nonce \
 Key: Key1
 ### Convert nonce to key
 For each first 16 characters:
@@ -23,7 +23,7 @@ For each first 16 characters:
 Add Key2 to the end of key.
 ### Convert nonce to token
 Method: `AES CBC PKCS7 ENCRYPT` \
-Input: Nonce
+Input: Nonce \
 Key: Nonce converted to key
 
 ## Endpoints
