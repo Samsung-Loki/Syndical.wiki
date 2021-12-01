@@ -38,11 +38,12 @@ Method: `AES ECB PKCS7 DECRYPT`
 ### Version 2
 The key is just MD5 hash of `region_code:model:firmware_version`
 ### Version 4
-LOGIC_CHECK inputs:
+* Get Logic Check output:
 ```
 Input 1: LATEST_FW_VERSION data value
 Input 2: LOGIC_VALUE_FACTORY data value for BINARY_NATURE = 1, LOGIC_VALUE_HOME for BINARY_NATURE = 0
 ```
+* Get it's MD5 hashsum
 
 ## Endpoints
 ### http://cloud-neofussvr.sslcs.cdngc.net/
