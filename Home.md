@@ -19,7 +19,8 @@ Key: Key1
 For each first 16 characters:
 * Convert char to UTF-32 position
 * Get the remainder of division by 16
-* Use it as an offset to Key1 and add it to key \
+* Use it as an offset to Key1 and add it to key
+
 Add Key2 to the end of key.
 ### Convert nonce to token
 Method: `AES CBC PKCS7 ENCRYPT` \
