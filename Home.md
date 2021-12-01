@@ -1,6 +1,26 @@
 ## Samsung FUS protocol
 This wiki has all publicly known information about Samsung's FUS.
 
+## Authentication
+`Authorization` header: `FUS nonce="<encrypted_nonce>", signature="{nonce_to_token}", nc="", type="", realm="", newauth="1"`
+### Keys
+Key1: `hqzdurufm2c8mf6bsjezu1qgveouv7c7` \
+Key2: `w13r4cvf4hctaujv`
+### Decrypt nonce
+Method: `AES CBC PKCS7 DECRYPT` \
+Input: Base64 decode nonce
+Key: Key1
+### Convert nonce to key
+For each first 16 characters:
+* Convert char to UTF-32 position
+* Get the remainder of division by 16
+* Use it as an offset to Key1 and add it to key \
+Add Key2 to the end of key.
+### Convert nonce to token
+Method: `AES CBC PKCS7 ENCRYPT` \
+Input: Nonce
+Key: Nonce converted to key
+
 ## Endpoints
 ### http://cloud-neofussvr.sslcs.cdngc.net/
 #### NF_DownloadBinaryForMass.do
