@@ -4,7 +4,7 @@ This wiki has all publicly known information about Samsung's FUS.
 ## Authentication
 Headers:
 ```
-Authorization: FUS nonce="<encrypted_nonce>", signature="<nonce_to_token>", nc="", type="", realm="", newauth="1"
+Authorization: FUS nonce="encrypted_nonce", signature="nonce_to_token", nc="", type="", realm="", newauth="1"
 User-Agent: Kies2.0_FUS
 Cache-Control: no-cache
 ```
@@ -32,6 +32,16 @@ For each character in Input 2:
 * Convert char to UTF-32 position
 * Do logical and with 0xF on it
 * Use it as an offset into Input 1 and add it to output
+
+## Decryption of firmware
+### Version 2
+The key is just MD5 hash of `region_code:model:firmware_version`
+### Version 4
+LOGIC_CHECK inputs:
+```
+Input 1: LATEST_FW_VERSION data value
+Input 2: LOGIC_VALUE_FACTORY data value for BINARY_NATURE = 1, LOGIC_VALUE_HOME for BINARY_NATURE = 0
+```
 
 ## Endpoints
 ### http://cloud-neofussvr.sslcs.cdngc.net/
